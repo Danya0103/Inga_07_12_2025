@@ -1,0 +1,14 @@
+﻿@model Inga_07_12_2025.Models.UserContact
+@{ ViewData["Title"] = "Дякуємо за звернення!"; }
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="alert alert-success">
+    <p>Ваші дані були успішно отримані (без збереження):</p>
+</div>
+
+<ul>
+    <li>**Ім'я:** @Model.Name</li>
+    <li>**Email:** @Model.Email</li>
+    <li>**Повідомлення:** @Model.Message</li>
+</ul>

@@ -1,0 +1,30 @@
+﻿@model List<Inga_07_12_2025.Models.TaskItem>
+@{ ViewData["Title"] = "Список Завдань"; }
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-controller="Task" asp-action="Add" method="post" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="title" class="form-control" placeholder="Нове завдання" required />
+        <button type="submit" class="btn btn-primary">Додати</button>
+    </div>
+</form>
+
+<ul class="list-group">
+    @foreach (var item in Model)
+    {
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            
+            <span style="@(item.IsCompleted ? "text-decoration: line-through; color: gray;" : "")">
+                @item.Title
+            </span>
+            
+            <form asp-controller="Task" asp-action="ToggleComplete" method="post" style="display:inline;">
+                <input type="hidden" name="id" value="@item.Id" />
+                <button type="submit" class="btn btn-sm @(item.IsCompleted ? "btn-warning" : "btn-success")">
+                    @(item.IsCompleted ? "Повернути" : "Виконати")
+                </button>
+            </form>
+        </li>
+    }
+</ul>

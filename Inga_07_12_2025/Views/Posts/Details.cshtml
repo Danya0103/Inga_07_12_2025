@@ -1,0 +1,16 @@
+﻿@model Inga_07_12_2025.Models.Post
+@{ 
+    ViewData["Title"] = Model.Title;
+}
+
+<h2>@Model.Title</h2>
+
+<p class="text-muted">Автор: @Model.Author</p>
+<hr />
+<p>
+    @Model.Content 
+</p>
+
+<div>
+    <a asp-action="Index" class="btn btn-secondary">Повернутися до списку</a>
+</div>

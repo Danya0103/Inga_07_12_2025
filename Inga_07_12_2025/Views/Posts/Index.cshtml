@@ -1,0 +1,17 @@
+﻿@model IEnumerable<Inga_07_12_2025.Models.Post> 
+
+@{ ViewData["Title"] = "Блог"; }
+
+<h2>@ViewData["Title"]</h2>
+
+<p><a asp-action="Create" class="btn btn-primary">Створити новий пост</a></p>
+
+@foreach (var item in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">@item.Title</h5>
+            <footer class="blockquote-footer">Автор: @item.Author</footer>
+        </div>
+    </div>
+}
